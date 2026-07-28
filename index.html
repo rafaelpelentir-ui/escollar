@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diário de Classe Digital - Gestão de Notas</title>
+    <!-- Links de conexão perfeitos para o GitHub Pages -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cloudflare.com">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- TELA 1: CADASTRO NA ENTRADA DO APP -->
+        <div id="tela-cadastro" class="tela-cheia-cadastro">
+            <div class="card-cadastro">
+                <div class="header-cadastro">
+                    <i class="fa-solid fa-school-flag"></i>
+                    <h2>Bem-vindo ao Diário Digital</h2>
+                    <p>Faça seu cadastro para começar a organizar suas turmas</p>
+                </div>
+                <div class="input-group">
+                    <label><i class="fa-solid fa-user-tie"></i> Seu Nome Completo:</label>
+                    <input type="text" id="nome-professor-input" placeholder="Ex: Rafael Ribeiro Pelentir">
+                </div>
+                <button id="btn-entrar-app">Criar Meu Painel <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- TELA 2: PAINEL PRINCIPAL LOGADO -->
+        <div id="painel-principal" class="layout-sistema" style="display: none;">
+            
+            <!-- BARRA LATERAL -->
+            <aside class="sidebar-sistema">
+                <div class="info-professor-topo">
+                    <div class="circulo-avatar" id="avatar-prof">RA</div>
+                    <div class="dados-prof">
+                        <h4 id="txt-nome-prof">Prof. rafael</h4>
+                        <small><span class="ponto-online"></span> Online</small>
+                    </div>
+                </div>
+
+                <div class="container-lista-turmas">
+                    <h3>Minhas Turmas</h3>
+                    <div id="lista-turmas-salvas" class="links-turmas">
+                        <!-- As turmas criadas vão aparecer aqui embaixo -->
+                    </div>
+                </div>
+
+                <button id="btn-abrir-criador" class="btn-nova-turma-lateral">Fazer Nova Turma</button>
+            </aside>
+
+            <!-- ÁREA CENTRAL -->
+            <main class="conteudo-principal">
+                
+                <!-- SUB-TELA A: FORMULÁRIO PARA FAZER A TURMA -->
+                <div id="tela-fazer-turma" class="sub-tela active">
+                    <div class="titulo-pagina">
+                        <h2>Fazer a sua Turma</h2>
+                        <p>Preencha os dados e monte a lista de alunos da sua nova classe.</p>
+                    </div>
+
+                    <div class="grid-criador-turma">
+                        <div class="card">
+                            <h3>1. Informações da Classe</h3>
+                            <div class="input-group">
+                                <label>Turma / Ano / Curso:</label>
+                                <input type="text" id="input-nome-turma" placeholder="Ex: 6º Ano A ou 1º Ano Técnico de Sistemas">
+                            </div>
+                            <div class="input-group">
+                                <label>Disciplina / Matéria:</label>
+                                <input type="text" id="input-disciplina-turma" placeholder="Ex: Matemática, Edificações, Administração...">
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <h3>2. Lista de Alunos (Um embaixo do outro)</h3>
+                            <p class="aviso-campo">Digite os nomes organizados. Pressione ENTER para ir para a linha de baixo.</p>
+                            <textarea id="textarea-alunos-lista" placeholder="Ana Ribeiro Pelentir&#10;Carlos Eduardo Beltrão&#10;Marcos Fagundes"></textarea>
+                            
+                            <button id="btn-salvar-turma-banco" class="btn-salvar-planilha-acao">Salvar Turma e Alunos</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUB-TELA B: DIÁRIO DE NOTAS -->
+                <div id="tela-diario-notas" class="sub-tela">
+                    <div class="titulo-pagina-diario">
+                        <div>
+                            <h2 id="txt-nome-turma-ativa">Turma Ativa</h2>
+                            <p id="txt-disciplina-turma-ativa">Disciplina: -</p>
+                        </div>
+                        <button onclick="adicionarAlunoAvulso()" class="btn-adicionar-estudante"><i class="fa-solid fa-user-plus"></i> Adicionar Aluno</button>
+                    </div>
+
+                    <div class="card tabela-card">
+                        <p class="aviso-planilha">* Você pode editar os nomes e as notas clicando direto dentro dos quadradinhos da tabela.</p>
+                        <div class="overflow-tabela">
+                            <table class="tabela-diario-classe">
+                                <thead>
+                                    <tr>
+                                        <th>Nº</th>
+                                        <th>Nome Completo do Aluno</th>
+                                        <th>1º Tri</th>
+                                        <th>2º Tri</th>
+                                        <th>3º Tri</th>
+                                        <th>Total Acumulado</th>
+                                        <th>Aproveitamento</th>
+                                        <th>Meta Anual (180 pts)</th>
+                                        <th>Remover</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpo-linhas-alunos">
+                                    <!-- Preenchido automaticamente via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+    <!-- Conexão perfeita de script -->
+    <script src="script.js"></script>
+</body>
+</html>
